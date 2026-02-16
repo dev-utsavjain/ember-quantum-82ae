@@ -1,0 +1,342 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-02-16T11:45:43.481069857Z",
+  "total_tasks": 27,
+  "completed_tasks": 6,
+  "failed_tasks": 0,
+  "status": "in_progress",
+  "tasks": [
+    {
+      "id": "task_001",
+      "category": "database",
+      "type": "model",
+      "title": "Categories Model",
+      "description": "Define the Categories model with fields: id (serial PRIMARY KEY), name (varchar(100) NOT NULL), slug (varchar(100) UNIQUE NOT NULL), description (text), created_at (timestamp DEFAULT NOW()). Include index on slug. Relationships: hasMany Projects.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "backend/models/Category.go"
+    },
+    {
+      "id": "task_002",
+      "category": "database",
+      "type": "model",
+      "title": "Projects Model",
+      "description": "Define the Projects model with fields: id (serial PRIMARY KEY), title (varchar(255) NOT NULL), slug (varchar(255) UNIQUE NOT NULL), description (text), content (text), client (varchar(255)), date (date), link (varchar(500)), images (jsonb), technologies (jsonb), featured (boolean DEFAULT false), category_id (integer REFERENCES categories(id)), created_at (timestamp DEFAULT NOW()), updated_at (timestamp DEFAULT NOW()). Include indexes on slug, category_id, featured. Relationships: belongsTo Categories, hasMany ProjectImages.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/models/Project.go"
+    },
+    {
+      "id": "task_003",
+      "category": "database",
+      "type": "model",
+      "title": "Skills Model",
+      "description": "Define the Skills model with fields: id (serial PRIMARY KEY), name (varchar(100) NOT NULL), level (integer CHECK (level \u003e= 0 AND level \u003c= 100)), category (varchar(50)), order (integer DEFAULT 0), created_at (timestamp DEFAULT NOW()). Include index on category.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "backend/models/Skill.go"
+    },
+    {
+      "id": "task_004",
+      "category": "database",
+      "type": "model",
+      "title": "Experience Model",
+      "description": "Define the Experience model with fields: id (serial PRIMARY KEY), position (varchar(255) NOT NULL), company (varchar(255) NOT NULL), location (varchar(255)), description (text), start_date (date), end_date (date), current (boolean DEFAULT false), created_at (timestamp DEFAULT NOW()). Include indexes on start_date, end_date.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "backend/models/Experience.go"
+    },
+    {
+      "id": "task_005",
+      "category": "database",
+      "type": "model",
+      "title": "Testimonials Model",
+      "description": "Define the Testimonials model with fields: id (serial PRIMARY KEY), client_name (varchar(255) NOT NULL), client_company (varchar(255)), content (text NOT NULL), rating (integer CHECK (rating \u003e= 1 AND rating \u003c= 5)), project_id (integer REFERENCES projects(id)), created_at (timestamp DEFAULT NOW()). Include index on project_id. Relationships: belongsTo Projects.",
+      "status": "pending",
+      "dependencies": [
+        "task_002"
+      ],
+      "file_path": "backend/models/Testimonial.go"
+    },
+    {
+      "id": "task_006",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/projects",
+      "description": "Implement GET /api/projects endpoint to return all projects with optional category filter. Response: { categories: array, projects: array, total: number }. No auth required. Used by Work page.",
+      "status": "pending",
+      "dependencies": [
+        "task_002"
+      ],
+      "file_path": "backend/routes/projects.go"
+    },
+    {
+      "id": "task_007",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/projects/featured",
+      "description": "Implement GET /api/projects/featured endpoint to return featured projects for homepage. Response: { projects: array }. No auth required. Used by Home page.",
+      "status": "pending",
+      "dependencies": [
+        "task_002"
+      ],
+      "file_path": "backend/routes/projects_featured.go"
+    },
+    {
+      "id": "task_008",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/projects/:slug",
+      "description": "Implement GET /api/projects/:slug endpoint to return single project details by slug. Response: { id, title, slug, description, content, client, date, images, link, technologies, category }. No auth required. Used by Project Detail page.",
+      "status": "pending",
+      "dependencies": [
+        "task_002"
+      ],
+      "file_path": "backend/routes/project_detail.go"
+    },
+    {
+      "id": "task_009",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/projects/related/:id",
+      "description": "Implement GET /api/projects/related/:id endpoint to return related projects for project detail page. Response: { projects: array }. No auth required. Used by Project Detail page.",
+      "status": "pending",
+      "dependencies": [
+        "task_002"
+      ],
+      "file_path": "backend/routes/projects_related.go"
+    },
+    {
+      "id": "task_010",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/categories",
+      "description": "Implement GET /api/categories endpoint to return all project categories. Response: { categories: array }. No auth required. Used by Work page.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/categories.go"
+    },
+    {
+      "id": "task_011",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/skills",
+      "description": "Implement GET /api/skills endpoint to return skills data for about and home pages. Response: { skills: array }. No auth required. Used by Home and About pages.",
+      "status": "pending",
+      "dependencies": [
+        "task_003"
+      ],
+      "file_path": "backend/routes/skills.go"
+    },
+    {
+      "id": "task_012",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/about",
+      "description": "Implement GET /api/about endpoint to return about page content. Response: { bio, photo, values }. No auth required. Used by About page.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "backend/routes/about.go"
+    },
+    {
+      "id": "task_013",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/experience",
+      "description": "Implement GET /api/experience endpoint to return professional experience timeline. Response: { experience: array }. No auth required. Used by About page.",
+      "status": "pending",
+      "dependencies": [
+        "task_004"
+      ],
+      "file_path": "backend/routes/experience.go"
+    },
+    {
+      "id": "task_014",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/testimonials",
+      "description": "Implement GET /api/testimonials endpoint to return client testimonials. Response: { testimonials: array }. No auth required. Used by About page.",
+      "status": "pending",
+      "dependencies": [
+        "task_005"
+      ],
+      "file_path": "backend/routes/testimonials.go"
+    },
+    {
+      "id": "task_015",
+      "category": "backend",
+      "type": "api",
+      "title": "POST /api/contact",
+      "description": "Implement POST /api/contact endpoint to handle contact form submission. Request body: { name, email, projectType, budget, message }. Response: { success, message }. No auth required. Used by Contact page.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "backend/routes/contact.go"
+    },
+    {
+      "id": "task_016",
+      "category": "frontend",
+      "type": "component",
+      "title": "ProjectCard Component",
+      "description": "Create reusable ProjectCard component to display project preview with hover effects. Props: project (object), layout (string), showDescription (boolean). Used on Home and Work pages.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/ProjectCard.jsx"
+    },
+    {
+      "id": "task_017",
+      "category": "frontend",
+      "type": "component",
+      "title": "Navigation Component",
+      "description": "Create reusable Navigation component for main site navigation with smooth scroll and active states. Props: currentPage (string), theme (object). Used on all pages.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/Navigation.jsx"
+    },
+    {
+      "id": "task_018",
+      "category": "frontend",
+      "type": "component",
+      "title": "ContactForm Component",
+      "description": "Create ContactForm component to handle contact form submission with validation. Props: onSubmit (function), isLoading (boolean). Used on Contact page.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/ContactForm.jsx"
+    },
+    {
+      "id": "task_019",
+      "category": "frontend",
+      "type": "component",
+      "title": "ImageGallery Component",
+      "description": "Create ImageGallery component to display project images with lightbox functionality. Props: images (array), projectTitle (string). Used on Project Detail page.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/ImageGallery.jsx"
+    },
+    {
+      "id": "task_020",
+      "category": "frontend",
+      "type": "component",
+      "title": "SkillsGrid Component",
+      "description": "Create reusable SkillsGrid component to show skills with animated progress indicators. Props: skills (array), showLevel (boolean). Used on Home and About pages.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/SkillsGrid.jsx"
+    },
+    {
+      "id": "task_021",
+      "category": "frontend",
+      "type": "component",
+      "title": "Footer Component",
+      "description": "Create reusable Footer component for site footer with links and social media. Props: theme (object). Used on all pages.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/Footer.jsx"
+    },
+    {
+      "id": "task_022",
+      "category": "frontend",
+      "type": "page",
+      "title": "Home Page",
+      "description": "Create Home page component with sections: Hero with animated intro, Featured projects grid, Skills showcase, About preview, Contact CTA. Data needs: GET /api/projects/featured, GET /api/skills. Uses ProjectCard, SkillsGrid components.",
+      "status": "completed",
+      "dependencies": [
+        "task_016",
+        "task_020",
+        "task_007",
+        "task_011"
+      ],
+      "file_path": "frontend/src/pages/Home.jsx",
+      "started_at": "2026-02-16T11:45:45.5541057Z",
+      "completed_at": "2026-02-16T11:46:13.687345867Z"
+    },
+    {
+      "id": "task_023",
+      "category": "frontend",
+      "type": "page",
+      "title": "Work Page",
+      "description": "Create Work page component with sections: Page header, Filter categories, Projects grid, Load more button. Data needs: GET /api/projects, GET /api/categories. Uses ProjectCard component.",
+      "status": "completed",
+      "dependencies": [
+        "task_016",
+        "task_006",
+        "task_010"
+      ],
+      "file_path": "frontend/src/pages/Work.jsx",
+      "started_at": "2026-02-16T11:46:13.789963991Z",
+      "completed_at": "2026-02-16T11:46:34.675467114Z"
+    },
+    {
+      "id": "task_024",
+      "category": "frontend",
+      "type": "page",
+      "title": "Project Detail Page",
+      "description": "Create Project Detail page component with sections: Project hero image, Project overview, Gallery/images, Project details, Technologies used, Next project navigation. Data needs: GET /api/projects/:slug, GET /api/projects/related/:id. Uses ImageGallery component.",
+      "status": "completed",
+      "dependencies": [
+        "task_019",
+        "task_008",
+        "task_009"
+      ],
+      "file_path": "frontend/src/pages/ProjectDetail.jsx",
+      "started_at": "2026-02-16T11:46:34.776156545Z",
+      "completed_at": "2026-02-16T11:47:00.333160323Z"
+    },
+    {
+      "id": "task_025",
+      "category": "frontend",
+      "type": "page",
+      "title": "About Page",
+      "description": "Create About page component with sections: Personal introduction, Professional journey, Skills breakdown, Experience timeline, Download resume CTA. Data needs: GET /api/about, GET /api/experience, GET /api/testimonials, GET /api/skills. Uses SkillsGrid component.",
+      "status": "completed",
+      "dependencies": [
+        "task_020",
+        "task_012",
+        "task_013",
+        "task_014",
+        "task_011"
+      ],
+      "file_path": "frontend/src/pages/About.jsx",
+      "started_at": "2026-02-16T11:47:00.446189506Z",
+      "completed_at": "2026-02-16T11:47:30.992634725Z"
+    },
+    {
+      "id": "task_026",
+      "category": "frontend",
+      "type": "page",
+      "title": "Contact Page",
+      "description": "Create Contact page component with sections: Contact header, Contact form, Direct contact info, Social links. Data needs: POST /api/contact. Uses ContactForm component.",
+      "status": "completed",
+      "dependencies": [
+        "task_018",
+        "task_015"
+      ],
+      "file_path": "frontend/src/pages/Contact.jsx",
+      "started_at": "2026-02-16T11:47:31.126020656Z",
+      "completed_at": "2026-02-16T11:47:54.917286113Z"
+    },
+    {
+      "id": "task_027",
+      "category": "frontend",
+      "type": "page",
+      "title": "App.jsx",
+      "description": "Create main App.jsx component with full system context. Frontend pages: Home (/), Work (/work), Project Detail (/work/:slug), About (/about), Contact (/contact). Backend API endpoints: GET /api/projects, GET /api/projects/featured, GET /api/projects/:slug, GET /api/projects/related/:id, GET /api/categories, GET /api/skills, GET /api/about, GET /api/experience, GET /api/testimonials, POST /api/contact. Database models: Categories, Projects, Skills, Experience, Testimonials.",
+      "status": "completed",
+      "dependencies": [
+        "task_017",
+        "task_021",
+        "task_022",
+        "task_023",
+        "task_024",
+        "task_025",
+        "task_026"
+      ],
+      "file_path": "frontend/src/App.jsx",
+      "started_at": "2026-02-16T11:47:55.083196115Z",
+      "completed_at": "2026-02-16T11:47:58.250892046Z"
+    }
+  ]
+}

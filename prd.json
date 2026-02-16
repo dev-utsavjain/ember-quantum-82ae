@@ -1,0 +1,411 @@
+{
+  "project_metadata": {
+    "project_name": "Personal Portfolio Website",
+    "project_type": "portfolio",
+    "description": "A modern, visually striking portfolio website to showcase creative work, projects, and professional experience with smooth animations and a memorable user experience.",
+    "core_purpose": "Establish a strong online presence and showcase professional work to potential clients and employers",
+    "target_audience": "Creative professionals, freelancers, designers, developers, and artists seeking to display their work online",
+    "key_features": ["Project showcase with detailed case studies", "Smooth scroll animations and transitions", "Contact form for inquiries", "Responsive design for all devices", "SEO optimized for discoverability"]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Make a strong first impression with hero section and overview of work",
+        "sections": ["Hero with animated intro", "Featured projects grid", "Skills showcase", "About preview", "Contact CTA"],
+        "content_notes": "Hero section with animated text reveal, featured projects displayed in a responsive grid with hover effects, skills section with animated progress bars, brief about section with call-to-action to view full portfolio",
+        "data_needs": ["GET /api/projects/featured", "GET /api/skills"],
+        "is_protected": false
+      },
+      {
+        "page_name": "Work",
+        "route": "/work",
+        "show_in_nav": true,
+        "nav_order": 2,
+        "purpose": "Display all projects in an organized, filterable gallery",
+        "sections": ["Page header", "Filter categories", "Projects grid", "Load more button"],
+        "content_notes": "Grid layout showing all projects with category filters, each project card shows thumbnail, title, category, and brief description, smooth filter animations when switching categories",
+        "data_needs": ["GET /api/projects", "GET /api/categories"],
+        "is_protected": false
+      },
+      {
+        "page_name": "Project Detail",
+        "route": "/work/:slug",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Showcase individual project with detailed case study",
+        "sections": ["Project hero image", "Project overview", "Gallery/images", "Project details", "Technologies used", "Next project navigation"],
+        "content_notes": "Full-width hero image, project title and description, image gallery with lightbox functionality, project metadata (client, date, role), technology stack badges, related projects section",
+        "data_needs": ["GET /api/projects/:slug", "GET /api/projects/related/:id"],
+        "is_protected": false
+      },
+      {
+        "page_name": "About",
+        "route": "/about",
+        "show_in_nav": true,
+        "nav_order": 3,
+        "purpose": "Tell the story behind the creative professional",
+        "sections": ["Personal introduction", "Professional journey", "Skills breakdown", "Experience timeline", "Download resume CTA"],
+        "content_notes": "Personal photo and bio, timeline of professional experience, detailed skills breakdown by category, testimonials or client logos, link to download resume",
+        "data_needs": ["GET /api/about", "GET /api/experience", "GET /api/testimonials"],
+        "is_protected": false
+      },
+      {
+        "page_name": "Contact",
+        "route": "/contact",
+        "show_in_nav": true,
+        "nav_order": 4,
+        "purpose": "Provide easy way for potential clients to get in touch",
+        "sections": ["Contact header", "Contact form", "Direct contact info", "Social links"],
+        "content_notes": "Contact form with name, email, project type, budget, and message fields, direct email and phone information, links to social media profiles, friendly copy encouraging collaboration",
+        "data_needs": ["POST /api/contact"],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "header",
+      "position": "sticky",
+      "style": "horizontal",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": ["Theme toggle"]
+    },
+    "theme": {
+      "design_dna": "GLASSMORPHISM",
+      "color_scheme": "dark",
+      "primary_color": "#5E6AD2",
+      "secondary_color": "#8B5CF6",
+      "accent_color": "#06B6D4",
+      "font_family": "Inter",
+      "font_type": "sans",
+      "border_radius": "lg",
+      "shadow_style": "soft",
+      "animation_style": "moderate",
+      "interaction_style": "subtle"
+    },
+    "components": [
+      {
+        "component_name": "ProjectCard",
+        "type": "shared",
+        "used_on": ["Home", "Work"],
+        "purpose": "Display project preview with hover effects",
+        "props": ["project", "layout", "showDescription"]
+      },
+      {
+        "component_name": "Navigation",
+        "type": "shared",
+        "used_on": ["Home", "Work", "Project Detail", "About", "Contact"],
+        "purpose": "Main site navigation with smooth scroll and active states",
+        "props": ["currentPage", "theme"]
+      },
+      {
+        "component_name": "ContactForm",
+        "type": "page-specific",
+        "used_on": ["Contact"],
+        "purpose": "Handle contact form submission with validation",
+        "props": ["onSubmit", "isLoading"]
+      },
+      {
+        "component_name": "ImageGallery",
+        "type": "page-specific",
+        "used_on": ["Project Detail"],
+        "purpose": "Display project images with lightbox functionality",
+        "props": ["images", "projectTitle"]
+      },
+      {
+        "component_name": "SkillsGrid",
+        "type": "shared",
+        "used_on": ["Home", "About"],
+        "purpose": "Show skills with animated progress indicators",
+        "props": ["skills", "showLevel"]
+      },
+      {
+        "component_name": "Footer",
+        "type": "shared",
+        "used_on": ["Home", "Work", "Project Detail", "About", "Contact"],
+        "purpose": "Site footer with links and social media",
+        "props": ["theme"]
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "container",
+      "spacing": "spacious",
+      "footer_links": ["Home", "Work", "About", "Contact", "LinkedIn", "GitHub", "Twitter"]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/projects",
+        "method": "GET",
+        "purpose": "Get all projects with optional category filter",
+        "request_body": {},
+        "response": {
+          "projects": "array",
+          "total": "number",
+          "categories": "array"
+        },
+        "auth": false,
+        "used_by": ["Work"]
+      },
+      {
+        "endpoint": "/api/projects/featured",
+        "method": "GET",
+        "purpose": "Get featured projects for homepage",
+        "request_body": {},
+        "response": {
+          "projects": "array"
+        },
+        "auth": false,
+        "used_by": ["Home"]
+      },
+      {
+        "endpoint": "/api/projects/:slug",
+        "method": "GET",
+        "purpose": "Get single project details by slug",
+        "request_body": {},
+        "response": {
+          "id": "number",
+          "title": "string",
+          "slug": "string",
+          "description": "string",
+          "content": "string",
+          "images": "array",
+          "category": "object",
+          "technologies": "array",
+          "client": "string",
+          "date": "string",
+          "link": "string"
+        },
+        "auth": false,
+        "used_by": ["Project Detail"]
+      },
+      {
+        "endpoint": "/api/projects/related/:id",
+        "method": "GET",
+        "purpose": "Get related projects for project detail page",
+        "request_body": {},
+        "response": {
+          "projects": "array"
+        },
+        "auth": false,
+        "used_by": ["Project Detail"]
+      },
+      {
+        "endpoint": "/api/categories",
+        "method": "GET",
+        "purpose": "Get all project categories",
+        "request_body": {},
+        "response": {
+          "categories": "array"
+        },
+        "auth": false,
+        "used_by": ["Work"]
+      },
+      {
+        "endpoint": "/api/skills",
+        "method": "GET",
+        "purpose": "Get skills data for about and home pages",
+        "request_body": {},
+        "response": {
+          "skills": "array"
+        },
+        "auth": false,
+        "used_by": ["Home", "About"]
+      },
+      {
+        "endpoint": "/api/about",
+        "method": "GET",
+        "purpose": "Get about page content",
+        "request_body": {},
+        "response": {
+          "bio": "string",
+          "photo": "string",
+          "values": "array"
+        },
+        "auth": false,
+        "used_by": ["About"]
+      },
+      {
+        "endpoint": "/api/experience",
+        "method": "GET",
+        "purpose": "Get professional experience timeline",
+        "request_body": {},
+        "response": {
+          "experience": "array"
+        },
+        "auth": false,
+        "used_by": ["About"]
+      },
+      {
+        "endpoint": "/api/testimonials",
+        "method": "GET",
+        "purpose": "Get client testimonials",
+        "request_body": {},
+        "response": {
+          "testimonials": "array"
+        },
+        "auth": false,
+        "used_by": ["About"]
+      },
+      {
+        "endpoint": "/api/contact",
+        "method": "POST",
+        "purpose": "Handle contact form submission",
+        "request_body": {
+          "name": "string",
+          "email": "string",
+          "projectType": "string",
+          "budget": "string",
+          "message": "string"
+        },
+        "response": {
+          "success": "boolean",
+          "message": "string"
+        },
+        "auth": false,
+        "used_by": ["Contact"]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "Projects",
+          "fields": {
+            "id": "serial PRIMARY KEY",
+            "title": "varchar(255) NOT NULL",
+            "slug": "varchar(255) UNIQUE NOT NULL",
+            "description": "text",
+            "content": "text",
+            "images": "jsonb",
+            "category_id": "integer REFERENCES categories(id)",
+            "technologies": "jsonb",
+            "client": "varchar(255)",
+            "date": "date",
+            "link": "varchar(500)",
+            "featured": "boolean DEFAULT false",
+            "created_at": "timestamp DEFAULT NOW()",
+            "updated_at": "timestamp DEFAULT NOW()"
+          },
+          "relationships": ["Projects belongsTo Categories", "Projects hasMany ProjectImages"],
+          "indexes": ["slug", "category_id", "featured"]
+        },
+        {
+          "model_name": "Categories",
+          "fields": {
+            "id": "serial PRIMARY KEY",
+            "name": "varchar(100) NOT NULL",
+            "slug": "varchar(100) UNIQUE NOT NULL",
+            "description": "text",
+            "created_at": "timestamp DEFAULT NOW()"
+          },
+          "relationships": ["Categories hasMany Projects"],
+          "indexes": ["slug"]
+        },
+        {
+          "model_name": "Skills",
+          "fields": {
+            "id": "serial PRIMARY KEY",
+            "name": "varchar(100) NOT NULL",
+            "level": "integer CHECK (level >= 0 AND level <= 100)",
+            "category": "varchar(50)",
+            "order": "integer DEFAULT 0",
+            "created_at": "timestamp DEFAULT NOW()"
+          },
+          "relationships": [],
+          "indexes": ["category"]
+        },
+        {
+          "model_name": "Experience",
+          "fields": {
+            "id": "serial PRIMARY KEY",
+            "company": "varchar(255) NOT NULL",
+            "position": "varchar(255) NOT NULL",
+            "description": "text",
+            "start_date": "date",
+            "end_date": "date",
+            "current": "boolean DEFAULT false",
+            "location": "varchar(255)",
+            "created_at": "timestamp DEFAULT NOW()"
+          },
+          "relationships": [],
+          "indexes": ["start_date", "end_date"]
+        },
+        {
+          "model_name": "Testimonials",
+          "fields": {
+            "id": "serial PRIMARY KEY",
+            "client_name": "varchar(255) NOT NULL",
+            "client_company": "varchar(255)",
+            "content": "text NOT NULL",
+            "rating": "integer CHECK (rating >= 1 AND rating <= 5)",
+            "project_id": "integer REFERENCES projects(id)",
+            "created_at": "timestamp DEFAULT NOW()"
+          },
+          "relationships": ["Testimonials belongsTo Projects"],
+          "indexes": ["project_id"]
+        }
+      ]
+    },
+    "authentication": {
+      "required": false,
+      "type": "none",
+      "providers": [],
+      "protected_apis": []
+    },
+    "external_apis": [
+      {
+        "name": "Email Service",
+        "purpose": "Send contact form submissions to portfolio owner",
+        "required": true
+      }
+    ],
+    "file_storage": {
+      "required": true,
+      "types": ["images"],
+      "max_size": "10MB"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "react-router-dom",
+      "styling": "Tailwind CSS",
+      "state_management": "React Context",
+      "animation": "Framer Motion",
+      "dependencies": [
+        "react@^18.2.0",
+        "react-dom@^18.2.0",
+        "react-router-dom@^6.15.0",
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge",
+        "react-hook-form",
+        "@hookform/resolvers",
+        "zod"
+      ]
+    },
+    "backend": {
+      "framework": "Standard Library",
+      "database": "PostgreSQL",
+      "orm": "GORM",
+      "auth": "None",
+      "dependencies": [
+        "github.com/gorilla/mux",
+        "github.com/lib/pq",
+        "gorm.io/gorm",
+        "gorm.io/driver/postgres",
+        "github.com/joho/godotenv",
+        "github.com/go-playground/validator/v10"
+      ]
+    }
+  }
+}
